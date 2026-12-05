@@ -27,6 +27,7 @@ public class FallRespawn : MonoBehaviour
     [SerializeField] private Transform player;
 
     private PlayerController playerController;
+    private int checkpointOrder = 0;
 
     private void Awake()
     {
@@ -89,5 +90,35 @@ public class FallRespawn : MonoBehaviour
         {
             respawnPoint = checkpoint;
         }
+    }
+
+    /// <summary>
+    /// Sets the initial respawn point and resets the checkpoint order.
+    /// Used when Phase 2 starts so earlier checkpoints can later advance it.
+    /// </summary>
+    public void InitializeCheckpoint(Transform checkpoint, int order)
+    {
+        if (checkpoint != null)
+        {
+            respawnPoint = checkpoint;
+            checkpointOrder = order;
+        }
+    }
+
+    /// <summary>
+    /// Advances the respawn point only when the given order is higher than the
+    /// current one. This guarantees an earlier checkpoint can never overwrite a
+    /// later one. Returns true when the checkpoint was advanced.
+    /// </summary>
+    public bool TryAdvanceCheckpoint(Transform checkpoint, int order)
+    {
+        if (checkpoint == null || order <= checkpointOrder)
+        {
+            return false;
+        }
+
+        respawnPoint = checkpoint;
+        checkpointOrder = order;
+        return true;
     }
 }
