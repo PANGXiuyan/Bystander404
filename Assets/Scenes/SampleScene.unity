@@ -7359,6 +7359,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1391547163}
   - component: {fileID: 1391547162}
+  - component: {fileID: 1391547164}
   m_Layer: 0
   m_Name: Phase2Controller
   m_TagString: Untagged
@@ -7395,6 +7396,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1391547164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391547161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1591be95944565246b5394e011d6754a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Phase2Difficulty
+  hurdle1: {fileID: 1388427734}
+  hurdle2: {fileID: 726972543}
+  hurdle3: {fileID: 1678439127}
+  rotatingBar: {fileID: 1698166953}
+  hurdle1BaseSpeed: 2
+  hurdle2BaseSpeed: 1.8
+  hurdle3BaseSpeed: 2.2
+  rotatingBarBaseSpeed: 45
+  speedPerPressure: 0.1
+  hurdle3SpeedPerPressure: 0.08
 --- !u!1 &1392472854
 GameObject:
   m_ObjectHideFlags: 0

@@ -120,11 +120,12 @@ public class Phase2Controller : MonoBehaviour
             }
         }
 
-        // Report the accumulated pressure (no difficulty change yet).
-        float pressure = ChoiceRecorder.Instance != null
-            ? ChoiceRecorder.Instance.GetHarassmentPressure()
-            : 0f;
-        Debug.Log("[Phase2] HarassmentPressure = " + pressure);
+        // Apply difficulty once, based on the accumulated HarassmentPressure.
+        Phase2Difficulty difficulty = GetComponent<Phase2Difficulty>();
+        if (difficulty != null)
+        {
+            difficulty.ApplyDifficulty();
+        }
     }
 
     private static GameObject FindRoot(string name)

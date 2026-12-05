@@ -7,7 +7,7 @@ using UnityEngine;
 public class RotatingObstacle : MonoBehaviour
 {
     [Tooltip("Degrees per second of continuous rotation.")]
-    [SerializeField] private float rotationSpeed = 45f;
+    public float rotationSpeed = 45f;
 
     [Tooltip("Local axis to rotate around (defaults to the vertical Y axis).")]
     [SerializeField] private Vector3 rotationAxis = Vector3.up;
