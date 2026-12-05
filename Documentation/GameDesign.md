@@ -42,6 +42,32 @@ that take place in the **same Unity Scene**.
 
 #### Part A: Perpetrator Perspective — Choice Gate Running
 
+> **Updated in Milestone 3.1 (confirmed):** Phase 1 no longer uses manual
+> running into doors. The player now runs forward automatically and chooses
+> with the A (left) / D (right) keys. This supersedes the earlier "run into a
+> door" description below.
+
+Phase 1 auto-runner flow (confirmed):
+
+1. The player moves forward automatically along the centre of a continuous
+   runway; no W input is needed.
+2. Approaching a gate, the player decelerates and stops at a safe position.
+3. On-screen options and an A/D prompt are shown, with no timer.
+4. A selects the left door; D selects the right door. The choice locks
+   immediately.
+5. The player automatically moves to the selected door, passes through it, and
+   returns to the runway centre.
+6. The player resumes running to the next gate.
+7. After all five gates, Phase 1 ends.
+
+**Implementation status:** Implemented in Milestone 3.1. The five gates are
+functional: A/D choice, full pass-through, return to centre, choice recording,
+and HarassmentPressure accumulation are all working.
+
+Phase 1 has no jumping, gaps, or parkour obstacles; those are reserved for
+Phase 2 (manual WASD/Space parkour). The five gates, social media panels,
+ChoiceRecorder, and HarassmentPressure are unchanged.
+
 The player moves forward along one continuous 3D parkour path.
 
 The path contains multiple **Two-Choice Gates** in sequence. Each gate
@@ -94,6 +120,24 @@ Checkpoint, Respawn, and Restart (confirmed):
   is shown first to prevent accidental triggers. After the player confirms, the
   game restarts from the start of Phase 1, replays all choices, clears the
   previous choice records, and resets `HarassmentPressure` to its initial value.
+
+Choice gate configuration (confirmed):
+
+The five official behavior labels and their `HarassmentPressure` deltas are:
+
+- 默不作声 (Stay silent): 0
+- 加入转发 (Repost the content): +1
+- 一起恶意评论 (Join malicious comments): +1
+- 维护反驳 (Defend / challenge the attack): -1
+- 直接举报 (Report the content): -1
+
+`HarassmentPressure` is updated as `Mathf.Max(0f, currentPressure + delta)`,
+so it never goes below zero. The value is accumulated in the background and is
+never displayed to the player.
+
+Checkpoint positions (world Z, just after each gate on the platform): CP1 = 2,
+CP2 = 16, CP3 = 42, CP4 = 56, CP5 = 70. Each checkpoint is saved the moment the
+player passes through the corresponding gate.
 
 Preliminary example situations (these are initial examples and may be adjusted
 later):

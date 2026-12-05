@@ -8,6 +8,12 @@ using UnityEngine;
 /// </summary>
 public class FallRespawn : MonoBehaviour
 {
+    /// <summary>
+    /// The single FallRespawn in the scene, used by ChoiceGate to advance the
+    /// respawn checkpoint.
+    /// </summary>
+    public static FallRespawn Instance { get; private set; }
+
     [Header("Fall Detection")]
     [Tooltip("Y position below which the player is considered to have fallen.")]
     [SerializeField] private float fallYThreshold = -5f;
@@ -24,6 +30,8 @@ public class FallRespawn : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
+
         // If no player is assigned, find the Player object by name.
         if (player == null)
         {
@@ -60,6 +68,7 @@ public class FallRespawn : MonoBehaviour
         if (player.position.y < fallYThreshold)
         {
             player.position = respawnPoint.position;
+            Physics.SyncTransforms();
 
             // Stop any leftover downward speed so the player does not keep falling
             // right after being moved back to the respawn point.
@@ -67,6 +76,18 @@ public class FallRespawn : MonoBehaviour
             {
                 playerController.ResetVerticalVelocity();
             }
+        }
+    }
+
+    /// <summary>
+    /// Changes the respawn position to a new checkpoint (for example, after the
+    /// player passes a choice gate).
+    /// </summary>
+    public void SetCheckpoint(Transform checkpoint)
+    {
+        if (checkpoint != null)
+        {
+            respawnPoint = checkpoint;
         }
     }
 }
