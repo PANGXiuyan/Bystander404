@@ -39,6 +39,14 @@ public class Phase1AutoRunner : MonoBehaviour
     private const float GroundedVerticalVelocity = -2f;
     private const float StopEpsilon = 0.02f;
 
+    /// <summary>
+    /// True once Phase 1 has been fully completed (all five gates passed).
+    /// </summary>
+    public bool IsPhase1Complete
+    {
+        get { return state == State.Complete; }
+    }
+
     private void Awake()
     {
         if (player == null)

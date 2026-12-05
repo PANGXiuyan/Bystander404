@@ -10,23 +10,49 @@ using UnityEngine.SceneManagement;
 public class Phase2Controller : MonoBehaviour
 {
     [Tooltip("Start directly in Phase 2 for testing (Phase 1 is skipped).")]
-    [SerializeField] private bool startInPhase2 = true;
+    [SerializeField] private bool startInPhase2 = false;
 
     [Tooltip("Phase 2 start / respawn position (auto-found if left empty).")]
     [SerializeField] private Transform phase2Start;
 
+    private bool phase2Entered = false;
+
     private void Start()
     {
-        if (!startInPhase2)
+        if (startInPhase2)
+        {
+            EnterPhase2();
+        }
+    }
+
+    private void Update()
+    {
+        if (startInPhase2 || phase2Entered)
         {
             return;
         }
 
-        EnterPhase2();
+        GameObject phase1Runner = FindRoot("Phase1Runner");
+        if (phase1Runner == null)
+        {
+            return;
+        }
+
+        Phase1AutoRunner runner = phase1Runner.GetComponent<Phase1AutoRunner>();
+        if (runner != null && runner.IsPhase1Complete)
+        {
+            EnterPhase2();
+        }
     }
 
     private void EnterPhase2()
     {
+        if (phase2Entered)
+        {
+            return;
+        }
+        phase2Entered = true;
+
         if (phase2Start == null)
         {
             GameObject startObject = FindRoot("Phase2Start");
@@ -74,7 +100,8 @@ public class Phase2Controller : MonoBehaviour
             "Platform_Start", "Platform_2", "Platform_8", "Platform_3",
             "Platform_4", "Platform_5", "Platform_End", "Platform_9",
             "Platform_10", "Platform_11", "Platform_12", "Platform_7",
-            "Checkpoint_1", "Checkpoint_2", "Phase2HUD"
+            "Checkpoint_1", "Checkpoint_2", "Phase2HUD",
+            "Hurdle_1", "Hurdle_2", "Hurdle_3", "TallBlock", "RotatingBar"
         };
         foreach (string objectName in phase2Objects)
         {
