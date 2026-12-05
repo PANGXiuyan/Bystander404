@@ -33,6 +33,7 @@ public class Phase1AutoRunner : MonoBehaviour
     private ChoiceGate[] gates;
     private int gateIndex;
     private State state = State.Running;
+    private bool started = false;
     private float verticalVelocity;
     private float targetDoorX;
 
@@ -80,6 +81,11 @@ public class Phase1AutoRunner : MonoBehaviour
 
     private void Update()
     {
+        if (!started)
+        {
+            return;
+        }
+
         if (controller == null || gates == null || gates.Length == 0)
         {
             return;
@@ -110,6 +116,14 @@ public class Phase1AutoRunner : MonoBehaviour
         controller.Move(new Vector3(xSpeed, verticalVelocity, zSpeed) * Time.deltaTime);
     }
 
+    /// <summary>
+    /// Starts Phase 1 auto-running. Called by the Start screen.
+    /// </summary>
+    public void StartRunning()
+    {
+        started = true;
+    }
+
     private void UpdateRunning(ref float xSpeed, ref float zSpeed)
     {
         ChoiceGate gate = gates[gateIndex];
@@ -129,7 +143,7 @@ public class Phase1AutoRunner : MonoBehaviour
             state = State.Choosing;
             if (ui != null)
             {
-                ui.ShowOptions(gate.leftChoice, gate.rightChoice);
+                ui.ShowOptions(gate.gateIndex, gate.leftChoice, gate.rightChoice);
             }
         }
     }
@@ -194,6 +208,10 @@ public class Phase1AutoRunner : MonoBehaviour
             {
                 Debug.LogError("[Phase1AutoRunner] Gate " + gate.gateIndex +
                     " was not resolved after passing through it.");
+            }
+            else if (ui != null)
+            {
+                ui.ShowRecorded();
             }
             state = State.ReturningToCenter;
         }

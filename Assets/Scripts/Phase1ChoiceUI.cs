@@ -1,9 +1,10 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Shows and hides the on-screen choice prompt (left/right options and a
-/// completion message) during Phase 1.
+/// Shows and hides the Phase 1 choice prompt, the decision progress, and the
+/// "choice recorded" feedback.
 /// </summary>
 public class Phase1ChoiceUI : MonoBehaviour
 {
@@ -11,7 +12,9 @@ public class Phase1ChoiceUI : MonoBehaviour
     [SerializeField] private Text leftText;
     [SerializeField] private Text rightText;
     [SerializeField] private Text promptText;
+    [SerializeField] private Text progressText;
     [SerializeField] private Text completeText;
+    [SerializeField] private Text recordedText;
 
     private void Awake()
     {
@@ -22,12 +25,19 @@ public class Phase1ChoiceUI : MonoBehaviour
             leftText = FindText(prompt, "LeftText");
             rightText = FindText(prompt, "RightText");
             promptText = FindText(prompt, "PromptText");
+            progressText = FindText(prompt, "ProgressText");
         }
 
         Transform complete = transform.Find("CompleteText");
         if (complete != null)
         {
             completeText = complete.GetComponent<Text>();
+        }
+
+        Transform recorded = transform.Find("RecordedText");
+        if (recorded != null)
+        {
+            recordedText = recorded.GetComponent<Text>();
         }
 
         if (promptRoot != null)
@@ -38,6 +48,10 @@ public class Phase1ChoiceUI : MonoBehaviour
         {
             completeText.gameObject.SetActive(false);
         }
+        if (recordedText != null)
+        {
+            recordedText.gameObject.SetActive(false);
+        }
     }
 
     private Text FindText(Transform parent, string childName)
@@ -46,7 +60,7 @@ public class Phase1ChoiceUI : MonoBehaviour
         return child != null ? child.GetComponent<Text>() : null;
     }
 
-    public void ShowOptions(string leftChoice, string rightChoice)
+    public void ShowOptions(int gateIndex, string leftChoice, string rightChoice)
     {
         if (leftText != null)
         {
@@ -58,7 +72,11 @@ public class Phase1ChoiceUI : MonoBehaviour
         }
         if (promptText != null)
         {
-            promptText.text = "按 A 选择左门    按 D 选择右门";
+            promptText.text = "选择你的行动";
+        }
+        if (progressText != null)
+        {
+            progressText.text = "DECISION " + gateIndex.ToString("00") + " / 05";
         }
         if (promptRoot != null)
         {
@@ -67,6 +85,10 @@ public class Phase1ChoiceUI : MonoBehaviour
         if (completeText != null)
         {
             completeText.gameObject.SetActive(false);
+        }
+        if (recordedText != null)
+        {
+            recordedText.gameObject.SetActive(false);
         }
     }
 
@@ -78,11 +100,35 @@ public class Phase1ChoiceUI : MonoBehaviour
         }
     }
 
+    public void ShowRecorded()
+    {
+        if (recordedText != null)
+        {
+            recordedText.text = "CHOICE RECORDED";
+            recordedText.gameObject.SetActive(true);
+            StopAllCoroutines();
+            StartCoroutine(HideRecordedAfterDelay());
+        }
+    }
+
+    private IEnumerator HideRecordedAfterDelay()
+    {
+        yield return new WaitForSeconds(1.5f);
+        if (recordedText != null)
+        {
+            recordedText.gameObject.SetActive(false);
+        }
+    }
+
     public void ShowComplete()
     {
         if (promptRoot != null)
         {
             promptRoot.SetActive(false);
+        }
+        if (recordedText != null)
+        {
+            recordedText.gameObject.SetActive(false);
         }
         if (completeText != null)
         {
