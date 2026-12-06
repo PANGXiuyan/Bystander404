@@ -1,56 +1,88 @@
 # Bystander 404 — Game Design Document
 
 > **Status:** Working document — primary design reference for development.
-> **Last updated:** 2026-12-05
+> **Last updated:** 2026-12-06
 > **Engine:** Unity 6 (6000.6.1f1)
 
 This document is the authoritative source for gameplay and design decisions of
-Bystander 404. It distinguishes **confirmed** design decisions from ideas that
-are still **to be discussed (TBD)**. Proposed ideas are not approved features
-until they are explicitly confirmed.
+Bystander 404. It distinguishes three statuses:
+
+- **Implemented** — present in the current build. Its testing status should be
+  stated separately where relevant.
+- **Confirmed (not yet implemented)** — an approved design decision that is not
+  yet built.
+- **TBD** — still under discussion; not an approved feature.
 
 ---
 
 ## 1. Game Concept
 
-Bystander 404 is a 3D serious game about cyberbullying.
+Bystander 404 is a 3D serious game about cyberbullying and bystander behavior.
 
-The player is always the same **bystander**. By experiencing two perspectives in
-sequence — first the **perpetrator** perspective, then the **victim**
-perspective — the player understands how online behavior affects others, and is
-prompted to make more responsible choices when facing cyberbullying situations.
+The player is always the same **bystander**. Through two consecutive
+experiences — a choice-making phase and a parkour phase — the player sees how
+online behavior affects others and is prompted to reflect on more responsible
+ways to respond to cyberbullying.
 
 Core design ideas:
 
-- Every individual can potentially become a perpetrator or a victim of
-  cyberbullying.
+- Every individual can potentially contribute to, or be harmed by, online
+  harassment; the game focuses on the bystander's choices and their
+  consequences.
 - Players should **experience the consequences** of online behaviors rather
   than simply receive moral instructions.
-- The player's choices in the perpetrator phase **directly influence the
-  difficulty** of the victim phase.
+- The player's choices in the first phase **directly influence the difficulty**
+  of the second phase.
 
----
+**Sensitivity note (confirmed):** the game never labels the player as a
+"perpetrator", and failure feedback must not shame or moralise at the player.
+The first phase is framed as a bystander decision experience, even where the
+available choices include harmful online behaviors.
 
-## 2. Overall Game Structure
+## 2. Target Audience
 
-The game has two phases.
+The intended players are young adults aged **18–25**. This is the current
+design target, not a conclusion validated by user research. The theme remains
+cyberbullying and bystander behavior in online social contexts.
 
-### Phase 1: Parkour Experience
+## 3. Theoretical Framework
 
-Phase 1 is the current development priority. It contains two consecutive areas
-that take place in the **same Unity Scene**.
+The design draws on two psychological frameworks (confirmed):
 
-#### Part A: Perpetrator Perspective — Choice Gate Running
+- **Dual-Process Theory** — used to describe the contrast between fast,
+  intuitive reactions and slower, more deliberate reasoning in bystander
+  decisions. The choice phase is untimed so players can deliberate; the design
+  does **not** claim to force System 1 (intuitive) processing.
+- **Cognitive-Behavioural Therapy (CBT)** — used to explain the links between
+  behaviour, cognition, and emotion, and to inform the later reflection design.
 
-> **Updated in Milestone 3.1 (confirmed):** Phase 1 no longer uses manual
-> running into doors. The player now runs forward automatically and chooses
-> with the A (left) / D (right) keys. This supersedes the earlier "run into a
-> door" description below.
+**Limits (confirmed):** the game does **not** claim to deliver a complete CBT
+intervention, and the untimed choice phase is **not** described as forcing
+System 1 responses.
 
-Phase 1 auto-runner flow (confirmed):
+## 4. Overall Game Structure
 
-1. The player moves forward automatically along the centre of a continuous
-   runway; no W input is needed.
+The game has three parts in sequence:
+
+1. **Phase 1 — Bystander Decision-Making** (choice gate running).
+2. **Phase 2 — Victim Perspective — Experiencing the Consequences** (dynamic
+   parkour, two-round loop).
+3. **Peaceful Room** (calm reflection / object-arrangement task).
+
+Phase 1 and Phase 2 currently share one Unity Scene; transitions are done by
+spatial layout, object activation, and camera changes. The Peaceful Room is not
+yet implemented, and its scene architecture is still to be decided.
+
+### Phase 1: Bystander Decision-Making
+
+> **Implemented.** The player runs forward automatically along a continuous
+> runway and chooses between two doors with the A (left) / D (right) keys.
+> There is no timer. This supersedes the earlier "run into a door" description.
+
+Auto-runner flow (confirmed, implemented):
+
+1. The player moves forward automatically along the runway centre; no W input
+   is needed.
 2. Approaching a gate, the player decelerates and stops at a safe position.
 3. On-screen options and an A/D prompt are shown, with no timer.
 4. A selects the left door; D selects the right door. The choice locks
@@ -58,72 +90,29 @@ Phase 1 auto-runner flow (confirmed):
 5. The player automatically moves to the selected door, passes through it, and
    returns to the runway centre.
 6. The player resumes running to the next gate.
-7. After all five gates, Phase 1 ends.
-
-**Implementation status:** Implemented in Milestone 3.1. The five gates are
-functional: A/D choice, full pass-through, return to centre, choice recording,
-and HarassmentPressure accumulation are all working.
+7. After all five gates, Phase 1 ends and the game transitions to Phase 2.
 
 Phase 1 has no jumping, gaps, or parkour obstacles; those are reserved for
-Phase 2 (manual WASD/Space parkour). The five gates, social media panels,
-ChoiceRecorder, and HarassmentPressure are unchanged.
+Phase 2 (manual WASD/Space parkour).
 
-The player moves forward along one continuous 3D parkour path.
+Two-Choice Gate rules (confirmed, implemented):
 
-The path contains multiple **Two-Choice Gates** in sequence. Each gate
-represents a cyberbullying-related situation, and its two side-by-side doors
-represent two different behavior choices.
-
-The player makes a choice by **running into one of the two doors**.
-
-Requirements (confirmed):
-
-- Each gate contains two transparent doors placed side by side.
-- Each door clearly displays the text of its option.
-- The player completes a choice by physically running through one door.
-- The system automatically records the player's choice.
-- Each gate triggers its choice at most once.
-- After a choice, the player keeps running forward and reaches the next gate.
-- Multiple gates are arranged in sequence on one continuous path.
-- Choosing does **not** use a traditional questionnaire popup, and the player
-  does not stop to click an answer.
-
-Two-Choice Gate interaction rules (confirmed):
-
-1. When the player enters the trigger area of the left or right transparent
-   door, the corresponding choice is recorded immediately.
-2. Each gate records its choice at most once. Once one door triggers, the other
+1. Each gate contains two transparent doors placed side by side; each door
+   clearly displays the text of its option.
+2. The player completes a choice by physically passing through one door.
+3. Each gate records its choice at most once; after one door triggers, the other
    door of the same gate is disabled immediately to prevent duplicate records.
-3. The player must pass through one of the two doors to continue; the player
+4. The player must pass through one of the two doors to continue; the player
    cannot bypass the choice area by going between the doors or around it.
-4. When the player falls during the parkour, the player automatically respawns
-   at the most recent saved checkpoint; completed choices and the accumulated
-   `HarassmentPressure` are preserved.
-5. After the player successfully passes a choice gate, that position is
-   immediately saved as the new checkpoint.
-6. Manual Restart is a separate, non-parkour action and is defined in the
-   "Checkpoint, Respawn, and Restart" section below; it restarts from the
-   Phase 1 start, not from a checkpoint.
+5. A fall during Phase 1 respawns the player at the most recent saved
+   checkpoint; completed choices and the accumulated `HarassmentPressure` are
+   preserved.
+6. After the player successfully passes a choice gate, that position is
+   immediately saved as the next checkpoint.
 
-Checkpoint, Respawn, and Restart (confirmed):
+Choice configuration (confirmed, implemented):
 
-- **Fall Respawn:** When the player falls during the parkour, the player
-  automatically returns to the most recently saved checkpoint. Completed choice
-  records and the accumulated `HarassmentPressure` must be preserved. The player
-  does not need to redo choice gates that were already passed.
-- **Checkpoint:** After the player successfully passes a choice gate, that
-  position is immediately saved as the new checkpoint. Later falls respawn from
-  the most recently saved checkpoint.
-- **Manual Restart:** The game UI provides an independent Restart button placed
-  in the top-left or top-right corner of the screen. Restart is not part of the
-  parkour route interactions. After the player clicks it, a confirmation prompt
-  is shown first to prevent accidental triggers. After the player confirms, the
-  game restarts from the start of Phase 1, replays all choices, clears the
-  previous choice records, and resets `HarassmentPressure` to its initial value.
-
-Choice gate configuration (confirmed):
-
-The five official behavior labels and their `HarassmentPressure` deltas are:
+The five behaviour labels and their `HarassmentPressure` deltas are:
 
 - 默不作声 (Stay silent): 0
 - 加入转发 (Repost the content): +1
@@ -131,134 +120,196 @@ The five official behavior labels and their `HarassmentPressure` deltas are:
 - 维护反驳 (Defend / challenge the attack): -1
 - 直接举报 (Report the content): -1
 
-`HarassmentPressure` is updated as `Mathf.Max(0f, currentPressure + delta)`,
-so it never goes below zero. The value is accumulated in the background and is
+`HarassmentPressure` is updated as `Mathf.Max(0f, currentPressure + delta)`, so
+it never goes below zero. The value is accumulated in the background and is
 never displayed to the player.
 
-Checkpoint positions (world Z, just after each gate on the platform): CP1 = 2,
-CP2 = 16, CP3 = 42, CP4 = 56, CP5 = 70. Each checkpoint is saved the moment the
-player passes through the corresponding gate.
+The five gates pair these options left (A) / right (D) as follows (confirmed,
+implemented). The number in parentheses is the `HarassmentPressure` delta.
 
-Preliminary example situations (these are initial examples and may be adjusted
-later):
+| Gate   | Left (A)         | Right (D)       |
+| ------ | ---------------- | --------------- |
+| Gate 1 | 默不作声 (0)      | 加入转发 (+1)    |
+| Gate 2 | 一起恶意评论 (+1) | 维护反驳 (-1)    |
+| Gate 3 | 直接举报 (-1)     | 默不作声 (0)     |
+| Gate 4 | 加入转发 (+1)     | 直接举报 (-1)    |
+| Gate 5 | 一起恶意评论 (+1) | 维护反驳 (-1)    |
 
-1. Seeing an unverified negative message: **forward the rumor** / **do not
-   spread it**.
-2. Seeing mocking comments about someone: **join the mockery** / **stop the
-   attack**.
-3. Seeing someone's private screenshots shared: **spread them further** /
-   **report the content**.
-4. Seeing a victim ask for help: **dismiss it as overreacting** / **express
-   support**.
+> **TBD:** the final wording of the five situations shown at the gates. The
+> current gate texts are initial examples and may be adjusted later.
 
-#### Part B: Victim Perspective — Dynamic Parkour
+**Decision reaction time (confirmed as non-timed):** the game may record how
+long a player takes to choose, but this is research telemetry only. It must
+**not** become a countdown or a timed challenge.
 
-After the player finishes all choice gates, the game transitions to the victim
-perspective **without changing the player character**.
+Checkpoint and fall respawn (Phase 1, implemented):
 
-The player still controls the same character, but enters a new parkour
-environment. The difficulty of this area is determined by the choices made in
-Part A.
+- Each gate has its own child `Checkpoint` object (auto-wired by `ChoiceGate`).
+- After a gate is resolved, that gate's `Checkpoint` becomes the current respawn
+  point via `FallRespawn.SetCheckpoint` (no order check in Phase 1).
+- Before the first gate, the respawn point is the Phase 1 start position.
+- A fall in Phase 1 moves the player back to the current respawn point and
+  resets vertical velocity. Completed choices and `HarassmentPressure` are
+  preserved, and Phase 1 falls are not counted by the two-round failure system.
 
-Initial variable (confirmed):
+### Phase 2: Victim Perspective — Experiencing the Consequences
 
-- `HarassmentPressure`
+After Phase 1, the game transitions to the victim parkour **without changing
+the player character**. The player regains manual WASD + Space control.
 
-The system updates this variable based on the player's choices, and uses its
-value to determine difficulty when the player enters the victim parkour area.
+The difficulty of this area is determined by `HarassmentPressure` accumulated
+in Phase 1.
 
-Difficulty mainly affects:
+**Difficulty design (confirmed):**
 
-- **Obstacle density** — number and density of obstacles.
-- **Platform width** — width of platforms and safe areas.
-- **Obstacle speed** — movement speed of obstacles.
+- Higher pressure increases obstacle speed.
+- Difficulty is capped: even at maximum pressure the route must remain
+  reasonably completable.
+- Difficulty is an experience design, not a punishment.
 
-Behaviors that spread content or attack others **increase** the pressure value;
-behaviors that refuse to spread or stop an attack **decrease** it.
+**Implemented:** difficulty is applied once when each Phase 2 round begins,
+using the current round's `HarassmentPressure` and the stored base speeds. It
+is never compounded across frames or rounds.
 
-Concrete values and difficulty thresholds are **not fixed yet**; they will be
-tuned through playtesting.
+**Design requirement (not yet proven by testing):** the highest pressure level
+must still allow the route to be completed. This is a design goal; whether it
+holds for every pressure value still needs playtesting evidence.
 
-Core requirement (confirmed): different choice combinations must produce a
-**perceivable** difference in parkour difficulty.
+**Not implemented (design direction only):** changes to obstacle density or
+platform width are not part of the current build.
 
-### Phase 2: Peaceful Room
+Phase 2 features (implemented):
 
-After finishing the victim parkour, the player enters a warm, calm room.
+- An S-shaped platform route with fixed platforms.
+- Five obstacles: three moving hurdles (`Hurdle_1`, `Hurdle_2`, `Hurdle_3`),
+  one rotating bar (`RotatingBar`), and one static tall block (`TallBlock`).
+- Two checkpoints (`Checkpoint_1`, `Checkpoint_2`) along the route.
+- A goal trigger (`Phase2Goal`).
 
-The details of Phase 2 are **TBD**. Only the following design directions are
-recorded:
+**Checkpoints (implemented):** Phase 2 has two checkpoints whose exact world
+positions are configured in the scene and must not be changed without approval.
+Activating a checkpoint only advances the respawn point; it does **not** reset
+the current round's fall count.
 
-- The room should contrast visually with the tense parkour environment before
-  it.
-- Interactions may be carried by a phone, diary, computer, or other room
-  objects.
-- A psychological assessment scale may be naturally integrated into the room.
-- The player may face cyberbullying-related situations again and respond.
+**Goal feedback (current build vs final design):** in the current build,
+entering `Phase2Goal` logs "Phase 2 Completed" and shows an in-scene
+"Phase 2 Completed" text. The confirmed final design is that success in either
+round transitions directly into the Peaceful Room, without a separate
+"Phase 2 Completed" page or any extra completion screen; this direct transition
+is not yet implemented.
 
-Do **not** design a full story, assessment scale, or interaction system for
-Phase 2 yet, and do **not** implement it early.
+### Two-Round Failure & Retry Loop
 
----
+**Round switching is implemented; the round-2 harm feedback and the Peaceful
+Room transition are confirmed but not yet implemented.**
 
-## 3. Gameplay Flow
+The victim parkour runs as a two-round loop:
+
+1. Phase 1 → Phase 2 Round 1.
+2. Round 1 success (the player reaches `Phase2Goal`) → enter Peaceful Room
+   directly, with no extra completion screen.
+3. Round 1 accumulates 3 falls → return to Phase 1, clear all five choices and
+   `HarassmentPressure`, and re-choose.
+4. After re-choosing all five gates → Phase 2 Round 2.
+5. Round 2 success (the player reaches `Phase2Goal`) → enter Peaceful Room
+   directly.
+6. Round 2 accumulates 3 falls → show harm feedback, then enter Peaceful Room.
+
+Rules (confirmed):
+
+- Each round's fall count starts at 0 and is independent of the other round.
+- Checkpoint respawn does not reset the round's fall count.
+- Success in either round leads directly into the Peaceful Room.
+- Failure feedback must not shame the player or define them as a perpetrator.
+
+### Peaceful Room
+
+**Confirmed design direction; not yet implemented.**
+
+After Phase 2 (success in either round, or after the round-2 harm feedback),
+the player enters a calm virtual room.
+
+- The room is a relatively peaceful environment that contrasts with the tense
+  parkour.
+- The player chooses objects from a limited thematic pool and places them in
+  the room.
+- The player may attach short text notes to placed objects.
+- The room-building task is positioned as **exploratory qualitative research
+  material**.
+
+**Limits (confirmed):** the room-building task is **not** described as a
+psychological diagnosis or as a validated projective test. The qualitative
+coding method has **not** been decided; the team will later review relevant
+literature and coding approaches, then use AI assistance to form the final
+coding scheme. Do **not** invent coding dimensions or inference rules now.
+
+## 5. Gameplay Flow
 
 ```mermaid
-flowchart LR
-    A[Main Menu] --> B["Perpetrator Choice Gate Running"]
-    B --> C[Record Player Choices]
-    C --> D[Calculate HarassmentPressure]
-    D --> E[Transition to Victim Perspective]
-    E --> F[Dynamic Victim Parkour]
-    F --> G[Peaceful Room]
-    G --> H["Phase 2 - To Be Designed"]
+flowchart TD
+    A[Start Screen] --> B[Phase 1: Bystander Decision-Making]
+    B --> C[Record 5 choices and compute HarassmentPressure]
+    C --> D[Phase 2 Round 1: Victim Perspective]
+    D --> E{Outcome}
+    E -- "Success (reached Phase2Goal)" --> F[Peaceful Room]
+    E -- "3 falls" --> H[Return to Phase 1: clear choices and pressure]
+    H --> I[Phase 1: re-choose all five gates]
+    I --> J[Phase 2 Round 2: Victim Perspective]
+    J --> K{Outcome}
+    K -- "Success (reached Phase2Goal)" --> F
+    K -- "3 falls" --> L[Show harm feedback]
+    L --> F
 ```
 
----
+## 6. Technical Design Principles
 
-## 4. Technical Design Principles
-
-- The two Phase 1 areas are temporarily placed in the **same Unity Scene**;
-  the transition is achieved through spatial layout, environment, and camera
-  changes.
+- Phase 1 and Phase 2 are temporarily placed in the **same Unity Scene**; the
+  transitions are achieved through spatial layout, object activation, and
+  camera changes. The Peaceful Room scene architecture is **TBD**.
 - Phase 1 needs a **unified choice-recording mechanism**.
 - Choice recording and difficulty calculation must be **decoupled**; do not put
   all logic into a single script.
 - `HarassmentPressure` is the core data shared between Phase 1 and Phase 2.
 - Difficulty calculation must be **tunable** for easy testing and later
   adjustment.
+- Difficulty must be applied **once** when each Phase 2 round begins, never per
+  frame, so speeds never compound across rounds.
+- Difficulty must have an **upper bound**; maximum pressure must still be
+  completable.
 - All important gameplay values should have clear **Inspector configuration
   entries**; avoid hardcoding values whenever possible.
+- Telemetry and qualitative data collection must be **decoupled** from core
+  gameplay logic.
 - Prioritize a stable, playable base experience first; add visual effects and
   complex mechanics incrementally.
 
----
+## 7. Development Scope and Priorities
 
-## 5. Development Scope and Priorities
+### Implemented (current build)
 
-### Current Development Priority: Phase 1
+- Third-person player movement and camera follow.
+- Phase 1 auto-runner and Two-Choice Gate system with A/D selection.
+- Player choice recording and `HarassmentPressure` calculation.
+- Phase 2 victim parkour (S-shaped route, five obstacles, two checkpoints,
+  goal trigger).
+- Pressure-based obstacle speed scaling with an upper bound.
+- Two-round failure & retry loop (round switching implemented).
+- Start Screen, Phase 1 choice HUD, and Phase 2 basic HUD.
 
-Implement first, in order of priority:
+### Next priorities
 
-1. Third-person player movement and camera follow.
-2. Continuous parkour path and basic platforms.
-3. Two-Choice Gate system.
-4. Player choice recording.
-5. `HarassmentPressure` calculation.
-6. Victim parkour area.
-7. Dynamic parkour difficulty based on choices.
-8. Phase 1 ending and a reserved entry point for Phase 2.
+1. Peaceful Room environment and object-arrangement interaction.
+2. Round-2 harm feedback and the Peaceful Room transition (M7.4).
+3. Research and evaluation integration (scales and telemetry).
 
-Not implemented for now:
+### Not implemented for now
 
-- Full Phase 2 interactions.
-- Formal psychological assessment system.
+- The full Peaceful Room interaction system.
+- Formal psychological assessment administration.
 - Final endings and complex narrative.
 - Online data collection or user account systems.
 
----
-
-## 6. Code Transparency and Learning
+## 8. Code Transparency and Learning
 
 The team must be able to understand and explain all C# code. Follow these rules
 strictly:
@@ -298,28 +349,60 @@ strictly:
 The goal of this project is not only a playable game, but also a codebase whose
 core code the developer can fully understand and explain.
 
----
+## 9. Research & Evaluation Plan
 
-## 7. Important Instructions
+**This section records the evaluation plan. Nothing here is implemented yet.**
 
-- Use this document as the design basis for subsequent Phase 1 development.
-- Distinguish **confirmed** design from **TBD** design.
+### Psychometric scales under consideration
+
+- Interpersonal Reactivity Index (IRI).
+- Positive and Negative Affect Schedule (PANAS).
+- A bystander intervention efficacy scale.
+
+**Limits (confirmed):** do **not** invent scale items, scoring rules, or
+authorization information. Exact versions, administration timing, scoring, and
+licensing must be confirmed from authoritative sources before use.
+
+### Game telemetry (planned)
+
+- Choice reaction time in Phase 1.
+- Object preferences in the Peaceful Room.
+- Retry counts and round completion.
+
+### Qualitative material
+
+- The Peaceful Room object-arrangement task serves as exploratory qualitative
+  research material.
+- The qualitative coding method is **TBD**; the team will review relevant
+  literature and coding approaches before forming a final scheme (with AI
+  assistance).
+
+## 10. Important Instructions
+
+- Use this document as the design basis for subsequent development.
+- Distinguish **Implemented**, **Confirmed (not yet implemented)**, and **TBD**.
 - Do not change the core gameplay of the Two-Choice Gates without approval.
 - Do not turn the Two-Choice Gates into a popup questionnaire, a branching path,
   or ordinary selection buttons.
-- Do not design the perpetrator and the victim as two different player
+- Do not design the bystander and the victim as two different player
   characters.
-- Mark any undecided Phase 2 content clearly as **TBD**.
+- Do not claim the game delivers a complete CBT intervention.
+- Do not describe the untimed choice phase as forcing System 1 processing.
+- Do not describe the Peaceful Room task as a diagnosis or a validated
+  projective test.
+- Do not invent psychological scale items, scoring rules, or authorization.
+- Mark any undecided Phase 2 or Peaceful Room content clearly as **TBD**.
 - Keep this document in clear English so Codex can read and execute it later.
 
----
+## 11. Open Questions / Items for Confirmation
 
-## 8. Open Questions / Items for Confirmation
-
-- Final set and wording of the Two-Choice Gate situations and options.
-- Concrete `HarassmentPressure` values, scoring rules per choice, and difficulty
-  thresholds.
-- Exact mechanics for the Phase 1 to Phase 2 transition.
-- Full design of the Peaceful Room (Phase 2) interactions and any psychological
-  assessment content.
-
+- Final set and wording of the five Two-Choice Gate situations and options.
+- Whether an independent manual Restart button is still wanted, or whether the
+  Start Screen and the two-round loop fully cover restarting.
+- Concrete `HarassmentPressure` difficulty thresholds and the exact upper-bound
+  speed values to document.
+- Peaceful Room object pool contents and placement interaction specification.
+- Exact versions, administration, scoring, and authorization of the
+  psychometric scales.
+- Telemetry data points, storage, consent, and privacy handling.
+- The qualitative coding method for the Peaceful Room task.
