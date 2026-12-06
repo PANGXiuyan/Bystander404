@@ -16,13 +16,22 @@ public class Phase2Controller : MonoBehaviour
     [SerializeField] private Transform phase2Start;
 
     private bool phase2Entered = false;
+    private bool returnInProgress = false;
+    private bool subscribed = false;
 
     private void Start()
     {
+        SubscribeToRoundFailure();
+
         if (startInPhase2)
         {
             EnterPhase2();
         }
+    }
+
+    private void OnDestroy()
+    {
+        UnsubscribeFromRoundFailure();
     }
 
     private void Update()
@@ -42,6 +51,47 @@ public class Phase2Controller : MonoBehaviour
         if (runner != null && runner.IsPhase1Complete)
         {
             EnterPhase2();
+        }
+    }
+
+    private void SubscribeToRoundFailure()
+    {
+        if (subscribed || RoundManager.Instance == null)
+        {
+            return;
+        }
+
+        RoundManager.Instance.OnRoundFailed += HandleRoundFailed;
+        subscribed = true;
+    }
+
+    private void UnsubscribeFromRoundFailure()
+    {
+        if (!subscribed || RoundManager.Instance == null)
+        {
+            return;
+        }
+
+        RoundManager.Instance.OnRoundFailed -= HandleRoundFailed;
+        subscribed = false;
+    }
+
+    private void HandleRoundFailed(int failedRound)
+    {
+        if (returnInProgress)
+        {
+            return;
+        }
+
+        if (failedRound == 1)
+        {
+            ReturnToPhase1();
+        }
+        else
+        {
+            // Second-round failure is handled in M7.4.
+            Debug.Log("[Phase2Controller] Round " + failedRound +
+                " failed; Peaceful Room transition reserved for M7.4.");
         }
     }
 
@@ -82,31 +132,12 @@ public class Phase2Controller : MonoBehaviour
             playerController.enabled = true;
         }
 
-        // Disable Phase 1 objects.
-        SetRootActive("Phase1Runner", false);
-        SetRootActive("Phase1Runway", false);
-        for (int i = 1; i <= 5; i++)
-        {
-            SetRootActive("Gate_" + i, false);
-        }
-        for (int i = 1; i <= 8; i++)
-        {
-            SetRootActive("Panel_" + i, false);
-        }
+        SetPhase1ObjectsActive(false);
+        SetPhase2ObjectsActive(true);
 
-        // Enable Phase 2 platforms and obstacles.
-        string[] phase2Objects =
-        {
-            "Platform_Start", "Platform_2", "Platform_8", "Platform_3",
-            "Platform_4", "Platform_5", "Platform_End", "Platform_9",
-            "Platform_10", "Platform_11", "Platform_12", "Platform_7",
-            "Checkpoint_1", "Checkpoint_2", "Phase2HUD",
-            "Hurdle_1", "Hurdle_2", "Hurdle_3", "TallBlock", "RotatingBar"
-        };
-        foreach (string objectName in phase2Objects)
-        {
-            SetRootActive(objectName, true);
-        }
+        // Re-arm both Phase 2 checkpoints so a new round starts with them
+        // triggerable again (their one-shot state was consumed last round).
+        ResetPhase2Checkpoints();
 
         // Move the player to the Phase 2 start and update fall respawn.
         if (player != null && phase2Start != null)
@@ -125,6 +156,160 @@ public class Phase2Controller : MonoBehaviour
         if (difficulty != null)
         {
             difficulty.ApplyDifficulty();
+        }
+    }
+
+    private static void ResetPhase2Checkpoints()
+    {
+        string[] checkpointNames = { "Checkpoint_1", "Checkpoint_2" };
+        foreach (string name in checkpointNames)
+        {
+            GameObject root = FindRoot(name);
+            if (root == null)
+            {
+                continue;
+            }
+
+            CheckpointTrigger checkpoint = root.GetComponent<CheckpointTrigger>();
+            if (checkpoint != null)
+            {
+                checkpoint.ResetCheckpoint();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Returns the player to Phase 1 after a failed first round: stops Phase 2
+    /// control, resets all choices and pressure, restores the start screen, and
+    /// moves the RoundManager to round 2 with a fresh fall counter.
+    /// </summary>
+    private void ReturnToPhase1()
+    {
+        if (returnInProgress)
+        {
+            return;
+        }
+        returnInProgress = true;
+
+        GameObject player = FindRoot("Player");
+        PlayerController playerController = player != null
+            ? player.GetComponent<PlayerController>() : null;
+        if (playerController != null)
+        {
+            playerController.enabled = false;
+        }
+
+        // Teleport the player to the Phase 1 start with the CharacterController
+        // temporarily disabled so the move cannot collide or trigger.
+        Transform phase1Start = FallRespawn.Instance != null
+            ? FallRespawn.Instance.Phase1StartPoint : null;
+        CharacterController controller = player != null
+            ? player.GetComponent<CharacterController>() : null;
+        if (controller != null)
+        {
+            controller.enabled = false;
+        }
+        if (player != null && phase1Start != null)
+        {
+            player.transform.position = phase1Start.position;
+            player.transform.rotation = phase1Start.rotation;
+        }
+        if (playerController != null)
+        {
+            playerController.ResetVerticalVelocity();
+        }
+        Physics.SyncTransforms();
+        if (controller != null)
+        {
+            controller.enabled = true;
+        }
+
+        // Switch object sets: Phase 2 off, Phase 1 on.
+        SetPhase2ObjectsActive(false);
+        SetPhase1ObjectsActive(true);
+
+        // Clear the previous round's choices and pressure.
+        if (ChoiceRecorder.Instance != null)
+        {
+            ChoiceRecorder.Instance.ResetAll();
+        }
+
+        // Reset the Phase 1 runner (gates, index, state, started flag).
+        GameObject phase1Runner = FindRoot("Phase1Runner");
+        Phase1AutoRunner runner = phase1Runner != null
+            ? phase1Runner.GetComponent<Phase1AutoRunner>() : null;
+        if (runner != null)
+        {
+            runner.enabled = true;
+            runner.Restart();
+        }
+
+        // Restore the start screen and clear the choice HUD.
+        StartScreenController startScreen = phase1Runner != null
+            ? phase1Runner.GetComponent<StartScreenController>() : null;
+        if (startScreen != null)
+        {
+            startScreen.ResetForRestart();
+        }
+        Phase1ChoiceUI choiceUI = phase1Runner != null
+            ? phase1Runner.GetComponent<Phase1ChoiceUI>() : null;
+        if (choiceUI != null)
+        {
+            choiceUI.ResetForRestart();
+        }
+
+        // Return fall respawn to Phase 1 and clear Phase 2 fall state.
+        if (FallRespawn.Instance != null)
+        {
+            FallRespawn.Instance.ResetToPhase1();
+        }
+
+        // Allow difficulty to be recalculated for the next round.
+        Phase2Difficulty difficulty = GetComponent<Phase2Difficulty>();
+        if (difficulty != null)
+        {
+            difficulty.ResetForNewRound();
+        }
+
+        // Move to round 2 with a fresh fall counter.
+        if (RoundManager.Instance != null)
+        {
+            RoundManager.Instance.ResetRound(2);
+        }
+
+        // Allow Phase 2 to be entered again in round 2.
+        phase2Entered = false;
+
+        returnInProgress = false;
+    }
+
+    private static void SetPhase1ObjectsActive(bool active)
+    {
+        SetRootActive("Phase1Runner", active);
+        SetRootActive("Phase1Runway", active);
+        for (int i = 1; i <= 5; i++)
+        {
+            SetRootActive("Gate_" + i, active);
+        }
+        for (int i = 1; i <= 8; i++)
+        {
+            SetRootActive("Panel_" + i, active);
+        }
+    }
+
+    private static void SetPhase2ObjectsActive(bool active)
+    {
+        string[] phase2Objects =
+        {
+            "Platform_Start", "Platform_2", "Platform_8", "Platform_3",
+            "Platform_4", "Platform_5", "Platform_End", "Platform_9",
+            "Platform_10", "Platform_11", "Platform_12", "Platform_7",
+            "Checkpoint_1", "Checkpoint_2", "Phase2HUD",
+            "Hurdle_1", "Hurdle_2", "Hurdle_3", "TallBlock", "RotatingBar"
+        };
+        foreach (string objectName in phase2Objects)
+        {
+            SetRootActive(objectName, active);
         }
     }
 

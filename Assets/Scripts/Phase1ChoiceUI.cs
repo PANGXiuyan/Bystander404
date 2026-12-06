@@ -120,6 +120,31 @@ public class Phase1ChoiceUI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Hides all Phase 1 choice UI and clears the progress text for a new round.
+    /// </summary>
+    public void ResetForRestart()
+    {
+        StopAllCoroutines();
+
+        if (promptRoot != null)
+        {
+            promptRoot.SetActive(false);
+        }
+        if (completeText != null)
+        {
+            completeText.gameObject.SetActive(false);
+        }
+        if (recordedText != null)
+        {
+            recordedText.gameObject.SetActive(false);
+        }
+        if (progressText != null)
+        {
+            progressText.text = string.Empty;
+        }
+    }
+
     public void ShowComplete()
     {
         if (promptRoot != null)

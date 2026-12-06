@@ -124,6 +124,31 @@ public class Phase1AutoRunner : MonoBehaviour
         started = true;
     }
 
+    /// <summary>
+    /// Resets Phase 1 so the player starts again from the first gate. Clears the
+    /// gate index, state, started flag, vertical velocity and any door selection
+    /// made in the previous round. Does not change the gate content or pressure.
+    /// </summary>
+    public void Restart()
+    {
+        gateIndex = 0;
+        state = State.Running;
+        started = false;
+        verticalVelocity = 0f;
+        targetDoorX = 0f;
+
+        if (gates != null)
+        {
+            foreach (ChoiceGate gate in gates)
+            {
+                if (gate != null)
+                {
+                    gate.Reset();
+                }
+            }
+        }
+    }
+
     private void UpdateRunning(ref float xSpeed, ref float zSpeed)
     {
         ChoiceGate gate = gates[gateIndex];

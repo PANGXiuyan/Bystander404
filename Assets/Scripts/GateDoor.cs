@@ -54,4 +54,16 @@ public class GateDoor : MonoBehaviour
             trigger.enabled = false;
         }
     }
+
+    /// <summary>
+    /// Re-enables this door's trigger after the gate has been reset.
+    /// </summary>
+    public void Enable()
+    {
+        Collider trigger = GetComponent<Collider>();
+        if (trigger != null)
+        {
+            trigger.enabled = true;
+        }
+    }
 }

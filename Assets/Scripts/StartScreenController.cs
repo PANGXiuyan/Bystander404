@@ -32,4 +32,17 @@ public class StartScreenController : MonoBehaviour
             phase1AutoRunner.StartRunning();
         }
     }
+
+    /// <summary>
+    /// Shows the start screen again and allows Phase 1 to be restarted.
+    /// </summary>
+    public void ResetForRestart()
+    {
+        started = false;
+
+        if (startScreenRoot != null)
+        {
+            startScreenRoot.SetActive(true);
+        }
+    }
 }

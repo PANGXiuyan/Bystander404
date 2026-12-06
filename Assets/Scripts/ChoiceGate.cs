@@ -102,6 +102,26 @@ public class ChoiceGate : MonoBehaviour
     }
 
     /// <summary>
+    /// Resets this gate so it can be re-used in a new round. Re-enables both
+    /// doors and clears the resolved/pending state.
+    /// </summary>
+    public void Reset()
+    {
+        resolved = false;
+        pendingSet = false;
+        pendingLeft = false;
+
+        if (leftDoor != null)
+        {
+            leftDoor.Enable();
+        }
+        if (rightDoor != null)
+        {
+            rightDoor.Enable();
+        }
+    }
+
+    /// <summary>
     /// Called by a door's trigger when the player passes through it.
     /// Rejects the call when no choice is pending or the player crossed the
     /// wrong door, so pressure and checkpoint are only updated on a valid pass.

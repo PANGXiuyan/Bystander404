@@ -61,6 +61,15 @@ public class Phase2Difficulty : MonoBehaviour
         Debug.Log("[Phase2Difficulty] pressure=" + pressure + " multiplier=" + multiplier.ToString("F2"));
     }
 
+    /// <summary>
+    /// Allows difficulty to be applied again for a new round, using the
+    /// re-accumulated HarassmentPressure and the unchanged base speeds.
+    /// </summary>
+    public void ResetForNewRound()
+    {
+        applied = false;
+    }
+
     private void SetHurdleSpeed(MovingObstacle hurdle, float baseSpeed, float multiplier, string label)
     {
         if (hurdle != null)

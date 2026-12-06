@@ -43,4 +43,14 @@ public class ChoiceRecorder : MonoBehaviour
     {
         return harassmentPressure;
     }
+
+    /// <summary>
+    /// Clears all recorded choices and resets HarassmentPressure so a new round
+    /// starts from zero.
+    /// </summary>
+    public void ResetAll()
+    {
+        recordedChoices.Clear();
+        harassmentPressure = 0f;
+    }
 }

@@ -128,6 +128,20 @@ public class CheckpointTrigger : MonoBehaviour
         StartCoroutine(HideFeedbackAfterDelay());
     }
 
+    /// <summary>
+    /// Re-arms this checkpoint for a new round: clears the one-shot activated
+    /// flag and re-enables the trigger collider so it can fire again.
+    /// </summary>
+    public void ResetCheckpoint()
+    {
+        activated = false;
+
+        if (triggerCollider != null)
+        {
+            triggerCollider.enabled = true;
+        }
+    }
+
     private IEnumerator HideFeedbackAfterDelay()
     {
         yield return new WaitForSeconds(1.5f);
