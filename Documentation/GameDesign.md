@@ -91,6 +91,8 @@ Two-Choice Gate rules (confirmed, implemented `[verified: ChoiceGate.cs]`):
 5. A fall during Stage 1 respawns the player at the most recent saved checkpoint; completed choices and the accumulated `HarassmentPressure` are preserved.
 6. After the player passes a choice gate, that position immediately becomes the next checkpoint.
 
+**Option card placement (confirmed, Q7 resolved).** The two option cards that replace the glass doors stand at `x = ±1.95`, aligned with the door centres and with the autopilot target `Phase1AutoRunner.doorX`. They must **not** be placed at `x = ±1.0`: the autopilot carries the player to the door centre, so a card at ±1.0 would sit 0.95 m off the path. Moving the cards to any other x requires changing `doorX`, which is a gameplay change and needs approval.
+
 Choice configuration (confirmed, implemented):
 
 The five behaviour labels and their `HarassmentPressure` deltas are:
@@ -398,6 +400,20 @@ The goal of this project is not only a playable game, but also a codebase whose 
 
 ## 10. Important Instructions
 
+### 10.1 Hard constraints (confirmed)
+
+| Area        | Constraint |
+| ----------- | ---------- |
+| Coordinates | Existing gameplay-object transforms must not change; the only permitted exception is defined in §6.3 |
+| Characters  | No human-shaped models other than the player character |
+| Colour      | Only the palette in `01`; no teal-green, fluorescent magenta or neon |
+| Materials   | Exactly the six shared materials `M_Kraft`, `M_Cream`, `M_Screen` (emissive), `M_Glass` (transparent, 0.4), `M_Pink` and `M_Ink`; no albedo textures. Variants such as `KraftLight`, `CreamDark` or `Amber` must be merged into one of these six, or approved as a named exception recorded in `01` |
+| Performance | ≤150 k triangles, ≤120 draw calls, 1080p at 60 fps |
+| Input       | Stage 1 and Stage 2: no mouse. Stage 3: mouse only, no keyboard input |
+| Copy        | No personal names on screen; `HarassmentPressure` is never displayed |
+
+### 10.2 Instructions
+
 - Use this document as the design basis for subsequent development.
 - Distinguish **Implemented**, **Pending engineering verification**, **Confirmed (not yet implemented)**, and **TBD**.
 - Do not change the core gameplay of the Two-Choice Gates without approval.
@@ -421,7 +437,7 @@ The goal of this project is not only a playable game, but also a codebase whose 
 | Q4  | Stage 3 implemented as an independent Canvas or a separate Scene | TBD | Team lead + programmer |
 | Q5  | Whether the `Hurdle_3` 0.08 speed coefficient is unified to 0.10 | Code and documents disagree | Programmer |
 | Q6  | Where option text is displayed (door, paper card, HUD) | Three descriptions disagree | Team lead |
-| Q7  | Paper card position: `x = ±1.0` or `x = ±1.95` | Conflicts with the door centres and `doorX` | Art + team lead |
+| Q7  | Paper card position: `x = ±1.0` or `x = ±1.95` | **Resolved** — cards stand at `x = ±1.95`, aligned with the door centres and `doorX`; see §4.1 | — |
 | Q8  | Lighting: "no new lights" versus "one warm point light every 12–14 m" | Direct contradiction | Team lead |
 | Q9  | Final wording of the five gate situations | Placeholders | Team |
 | Q10 | Concrete form of the round-2 harm feedback | TBD | Team |
@@ -431,3 +447,4 @@ The goal of this project is not only a playable game, but also a codebase whose 
 | Q14 | Scale versions, administration, scoring, authorization | Undecided | Team + instructor |
 | Q15 | Telemetry export format, storage, consent, privacy | Undecided; currently Console only | Team + instructor |
 | Q16 | Whether to add a debug entry point for injecting `HarassmentPressure` (for boundary tests) | Not implemented; no upper clamp exists | Programmer |
+| Q17 | Palette and material counts are internally inconsistent in the art documents (11 stated vs 13 hex values; six materials declared vs nine used) | **Resolved** — materials are a closed list of six (§10.1), with variants merged or listed as exceptions; the palette is defined only in `01` and no count is restated here | — |
