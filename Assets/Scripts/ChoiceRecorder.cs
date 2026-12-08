@@ -24,14 +24,14 @@ public class ChoiceRecorder : MonoBehaviour
 
     /// <summary>
     /// Records one gate choice and updates HarassmentPressure.
-    /// Pressure is clamped so it can never go below zero.
+    /// Pressure is clamped to the normal playable range 0..4.
     /// </summary>
     public void RecordChoice(int gateIndex, string choiceLabel, float pressureDelta)
     {
         string entry = "Gate " + gateIndex + ": " + choiceLabel;
         recordedChoices.Add(entry);
 
-        harassmentPressure = Mathf.Max(0f, harassmentPressure + pressureDelta);
+        harassmentPressure = Mathf.Clamp(harassmentPressure + pressureDelta, 0f, 4f);
 
         Debug.Log("[ChoiceRecorder] " + entry + " | pressure = " + harassmentPressure);
     }
@@ -53,4 +53,18 @@ public class ChoiceRecorder : MonoBehaviour
         recordedChoices.Clear();
         harassmentPressure = 0f;
     }
+
+#if UNITY_EDITOR
+    /// <summary>
+    /// DEVELOPMENT / TEST ONLY: forces HarassmentPressure to a value for
+    /// boundary testing. Allowed range is 0..5. This is editor-only and never
+    /// ships in a player build.
+    /// </summary>
+    public void SetPressureForTesting(float value)
+    {
+        harassmentPressure = Mathf.Clamp(value, 0f, 5f);
+        Debug.Log("[ChoiceRecorder] DEVELOPMENT TEST: pressure forced to " +
+            harassmentPressure + " (test-only override).");
+    }
+#endif
 }
