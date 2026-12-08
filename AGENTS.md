@@ -36,7 +36,7 @@ All development tasks must consider the overall project architecture.
 
 ### Scene Architecture
 
-- Follow the scene structure and responsibilities defined in `Documentation/GameDesign.md`, once established.
+- Follow the scene structure and responsibilities defined in `Documentation/Bystander404_GameDesign_v13_EN.md`, once established.
 - Treat each Unity Scene as one component of the complete game experience.
 - Before creating or substantially modifying a Scene, understand its role in the overall game flow.
 - Maintain consistency in visual style, interaction design, controls, naming conventions, and shared systems across scenes.
@@ -60,11 +60,15 @@ The goal is to ensure that every component contributes to one consistent and pla
 
 The game design documentation is the primary reference for gameplay and design decisions.
 
-- Consult `Documentation/GameDesign.md` before implementing major gameplay features.
+- The single authoritative Game Design document is `Documentation/Bystander404_GameDesign_v13_EN.md`.
+- Do not treat `Documentation/GameDesign.md` or `Bystander404_GameDesign_v12_EN.md` as the current design basis; older versions are historical reference only.
+- Consult `Documentation/Bystander404_GameDesign_v13_EN.md` before implementing major gameplay features.
 - Follow the approved scene structure, gameplay flow, interaction mechanics, and visual direction.
 - Distinguish between confirmed design decisions and proposed ideas.
 - If a requirement is unclear or has not been finalized, explain the uncertainty and propose a solution before implementation.
 - Do not treat suggestions or preliminary concepts as approved features.
+- If the code or scene conflicts with the authoritative document, report the difference first; do not silently follow an older document or override a newer decision.
+- New design decisions must be recorded in the authoritative document first, before implementing the corresponding code or scene change.
 - When an approved design decision changes, update the relevant documentation with the user's approval.
 
 Do not independently expand the scope of the game.

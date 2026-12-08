@@ -1,10 +1,10 @@
 # Bystander 404 — Game Design Document
 
 > **Version:** v13  
-> **Status:** Team-confirmed working baseline — intended to become the single authoritative design reference upon repository adoption.  
+> **Status:** Team-confirmed working baseline — the single authoritative design reference for the parkour project.  
 > **Last updated:** 2026-12-08  
 > **Engine:** Unity 6 (6000.6.1f1) / URP 17.6.0 / Input System 1.20.0 / ProBuilder 6.1.4  
-> **Revises:** `Bystander404_GameDesign_v12_EN.md`. This version records the team decisions made on 2026-12-08. It becomes the active design reference only after team approval and repository adoption.
+> **Revises:** `Bystander404_GameDesign_v12_EN.md`. This version records the team decisions made on 2026-12-08, and absorbs verified engineering conventions plus proposed (unconfirmed) engineering constraints from the `docs/gamedesign-v11` work.
 
 This document defines the approved gameplay direction and the engineering constraints for Bystander 404. It is intended to be the single design reference used by the team and by Codex during implementation. Version 13 records the team's 2026-12-08 decisions about the separate Stage 3 Unity project, Round 2 text feedback, Stage 1/Stage 2 lighting, and the current playtested Stage 2 difficulty baselines.
 
@@ -16,6 +16,8 @@ This document defines the approved gameplay direction and the engineering constr
 - **TBD** — not yet decided. Do not invent or implement a solution without team approval.
 
 A design statement is not evidence that a feature exists in the build. Implementation status and playtest status must be reported separately.
+
+Where a feature was directly inspected in the code or scene, the evidence is cited inline as `[verified: file:line]`. A `[verified]` marker means the cited file/line was checked; it does not by itself confirm playtest behaviour.
 
 ---
 
@@ -87,7 +89,7 @@ The physical gate mechanism remains underneath the presentation:
 
 - The hidden gate structure or its trigger logic still provides the physical detection used by the existing choice system.
 - The option cards are visual information carriers only. They do not replace the gate trigger or create a third interaction method.
-- The left and right cards must align with the existing left and right route/trigger centres. Use the current `doorX` values and inspect the scene before positioning the cards. The current design target is `x = -1.95` for the left option and `x = +1.95` for the right option; do not move the runner targets or gate triggers merely to fit the artwork.
+- The left and right cards must align with the existing left and right route/trigger centres. Use the current `doorX` values and inspect the scene before positioning the cards. The current design target is `x = -1.95` for the left option and `x = +1.95` for the right option; do not move the runner targets or gate triggers merely to fit the artwork. `doorX = 1.95` is verified in code `[verified: Phase1AutoRunner.cs:25]`, and the existing door/trigger centres sit at `x = ±1.95`; the 2D option cards themselves are not yet implemented (M2), so this x position is a confirmed design target aligned with the existing geometry, not yet an implemented scene object.
 - The text on the cards is the primary display of the two Chinese options. The HUD should retain only supporting information such as the A/D prompt, current gate/progress, and the recorded selection. Do not duplicate the full option wording in the HUD.
 - The visible door/glass Renderer may be hidden, but the GameObject or component responsible for the gate's trigger detection must remain active.
 - Do not leave an invisible solid wall or blocking Collider in the player's path. If visual and trigger components currently share a GameObject, inspect the hierarchy and separate or selectively disable only the visual/blocking component while preserving the required trigger behavior.
@@ -433,9 +435,31 @@ Keep the following constraints separate:
 3. **Visual whitelist:** Only the `Visual` children of `Hurdle_1`, `Hurdle_2`, and `Hurdle_3` may be scaled by the Stage 2 size multiplier.
 4. **Excluded objects:** `RotatingBar` and `TallBlock` must not be size-scaled.
 5. **Baseline preservation:** Store and use each visual child's original local scale. Never compound scaling by multiplying an already-scaled value.
-6. **Stage 1 gate presentation:** The visible door/glass appearance may be hidden, while its required choice trigger remains active. No invisible solid blocking Collider may remain in the route.
+6. **Stage 1 gate presentation:** The visible door/glass appearance may be hidden, while its required choice trigger remains active. No invisible solid blocking Collider may remain in the route. Do **not** implement "hide the door" by disabling only the `MeshRenderer`; that leaves the trigger Collider active and produces an invisible wall. Disable the visual-only child/component while preserving the trigger.
 
 Do not rename, move, delete, or restructure existing gameplay objects or scripts without first explaining the reason and impact and receiving approval.
+
+### 6.3 Implementation evidence (verified)
+
+The following principles are implemented in the current parkour project. Each row cites where the behaviour was verified in code.
+
+| Principle | Implementation | Evidence |
+|---|---|---|
+| Unified choice recording | `ChoiceRecorder` singleton; single `RecordChoice()` entry | `ChoiceRecorder.cs` |
+| Recording decoupled from difficulty | `Phase2Difficulty` reads only `GetHarassmentPressure()` | `Phase2Difficulty.cs` |
+| Difficulty applied once per round | `applied` flag; `ResetForNewRound()` re-enables | `Phase2Difficulty.cs` |
+| Recomputed from stored base values | `hurdle1/2/3BaseSpeed`, `rotatingBarBaseSpeed` | `Phase2Difficulty.cs` |
+| Visual scaling from captured baseline | `Awake()` captures each `Visual` localScale | `Phase2Difficulty.cs` |
+
+### 6.4 Proposed engineering constraints (pending team confirmation)
+
+The following constraints were proposed in the `docs/gamedesign-v11` work (PR #1). They are **not yet confirmed** as team-approved design decisions and must be reviewed before being treated as binding.
+
+- **Colour palette:** restrict the palette to the reference art document; avoid teal-green, fluorescent magenta and neon colours. *(Proposed — pending team confirmation.)*
+- **Materials:** manage materials as a closed list of six shared materials — `M_Kraft`, `M_Cream`, `M_Screen`, `M_Glass` (transparent, alpha 0.4), `M_Pink`, `M_Ink` — with no albedo textures; material variants are merged into one of these or recorded as a named exception. *(Proposed — pending team confirmation.)*
+- **Performance:** ≤150k triangles, ≤120 draw calls, 1080p at 60 fps. *(Proposed — pending team confirmation.)*
+- **Input:** Stage 1 and Stage 2 use no mouse input; Stage 3 is mouse-only with no keyboard text entry. *(Partially overlaps existing confirmed Stage 3 input rules; the Stage 1/2 "no mouse" clause is proposed.)*
+- **On-screen privacy:** no personal names on screen; `HarassmentPressure` is never displayed to the player. *(The pressure non-display rule is already confirmed; the name rule is proposed.)*
 
 ## 7. Development Scope and Priorities
 
@@ -579,8 +603,8 @@ Informed consent, data minimisation, privacy protection, retention period, expor
 ## 10. Authoritative Document and Implementation Instructions
 
 - Once adopted in the repository, this v13 document is the **single authoritative design reference** for Bystander 404.
-- `AGENTS.md` must point Codex to one active design document only: `Documentation/GameDesign.md`.
-- After the team adopts v13, place this content at `Documentation/GameDesign.md` and archive or clearly mark v12 and earlier documents as superseded. Do not leave multiple active documents that claim authority.
+- `AGENTS.md` must point Codex to one active design document only: `Documentation/Bystander404_GameDesign_v13_EN.md`.
+- `Documentation/GameDesign.md` and `Bystander404_GameDesign_v12_EN.md` are historical references only and must not be used as the current design basis. Do not leave multiple active documents that claim authority.
 - Use the status vocabulary in this document: Implemented, Pending engineering verification, Confirmed (not yet implemented), and TBD.
 - Do not change the Two-Choice Gate's core gameplay without approval.
 - Do not turn the Two-Choice Gates into a popup questionnaire, branching path, or ordinary selection buttons.
