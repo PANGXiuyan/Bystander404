@@ -305,7 +305,8 @@ public class Phase2Controller : MonoBehaviour
             "Platform_4", "Platform_5", "Platform_End", "Platform_9",
             "Platform_10", "Platform_11", "Platform_12", "Platform_7",
             "Checkpoint_1", "Checkpoint_2", "Phase2HUD",
-            "Hurdle_1", "Hurdle_2", "Hurdle_3", "TallBlock", "RotatingBar"
+            "Hurdle_1", "Hurdle_2", "Hurdle_3", "TallBlock", "RotatingBar",
+            "Stage2FollowSpotlight"
         };
         foreach (string objectName in phase2Objects)
         {
