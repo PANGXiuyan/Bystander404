@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6227012112610974496
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7893748083190887368}
+  - component: {fileID: 954118897101770440}
+  m_Layer: 0
+  m_Name: LetterIntro
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7893748083190887368
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6227012112610974496}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &954118897101770440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6227012112610974496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cac5216e425f5241abed880e94cdd17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LetterIntroController
+  envelopeOpenClip: {fileID: 8300000, guid: 685c572b01ad48f6bb3e62b940c6f4eb, type: 3}
+  envelopeOpenVolume: 0.34
+  introText: "\u4F60\u8FDB\u5165\u4E86\u4E00\u4E2A\u7F51\u7EDC\u7A7A\u95F4\u3002\n\n\u4E00\u6761\u6D88\u606F\u6B63\u5728\u4F20\u64AD\uFF0C\u8BC4\u8BBA\u4E0E\u8F6C\u53D1\u4E0D\u65AD\u589E\u52A0\u3002\n\n\u4F60\u662F\u4E00\u540D\u65C1\u89C2\u8005\u3002\n\u63A5\u4E0B\u6765\uFF0C\u4F60\u4F1A\u9047\u5230\u4E0D\u540C\u7684\u7F51\u7EDC\u60C5\u5883\uFF0C\u5E76\u9009\u62E9\u81EA\u5DF1\u7684\u56DE\u5E94\u3002"
+  introEnglishText: 'You have entered an online space.
+
+
+    A post is spreading. Comments and reposts keep growing.
+
+
+    You are a bystander. As different online situations unfold, you will choose how to respond.'

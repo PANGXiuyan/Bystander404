@@ -219,7 +219,7 @@ public class Phase1AutoRunner : MonoBehaviour
 
         if (Mathf.Abs(player.position.x - targetDoorX) > StopEpsilon)
         {
-            xSpeed = Mathf.Sign(targetDoorX - player.position.x) * lateralSpeed;
+            xSpeed = GetLateralSpeed(targetDoorX);
             return;
         }
 
@@ -246,7 +246,7 @@ public class Phase1AutoRunner : MonoBehaviour
     {
         if (Mathf.Abs(player.position.x) > StopEpsilon)
         {
-            xSpeed = -Mathf.Sign(player.position.x) * lateralSpeed;
+            xSpeed = GetLateralSpeed(0f);
             return;
         }
 
@@ -265,6 +265,13 @@ public class Phase1AutoRunner : MonoBehaviour
         {
             state = State.Running;
         }
+    }
+
+    private float GetLateralSpeed(float targetX)
+    {
+        float remaining = targetX - player.position.x;
+        float frameTime = Mathf.Max(Time.deltaTime, 0.0001f);
+        return Mathf.Clamp(remaining / frameTime, -lateralSpeed, lateralSpeed);
     }
 
     private void ApplyGravity()

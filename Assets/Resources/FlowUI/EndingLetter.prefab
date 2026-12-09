@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7164397300899823604
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1552398586376306045}
+  - component: {fileID: 1822308969693262232}
+  m_Layer: 0
+  m_Name: EndingLetter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1552398586376306045
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7164397300899823604}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1822308969693262232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7164397300899823604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9142ab1e2e0da5b49a4afafd874620ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndingLetterController
+  envelopeOpenClip: {fileID: 8300000, guid: 685c572b01ad48f6bb3e62b940c6f4eb, type: 3}
+  envelopeOpenVolume: 0.34
+  endingText: "谢谢你陪我们走完《键盘的回声》。\n\n如果方便，想请你填写这份游戏后问卷，和我们聊聊刚才的体验。谢谢你愿意花时间，让我们听见你的声音。"
+  endingEnglishText: "Thank you for playing Echoes of the Keyboard with us.\n\nIf you have a moment, we’d love to hear what playing felt like for you. Please share your thoughts in the post-game survey. Thank you for your time."

@@ -16,6 +16,8 @@ public class Phase1ChoiceUI : MonoBehaviour
     [SerializeField] private Text completeText;
     [SerializeField] private Text recordedText;
 
+    internal int VisibleGate { get; private set; }
+
     private void Awake()
     {
         Transform prompt = transform.Find("PromptRoot");
@@ -62,21 +64,22 @@ public class Phase1ChoiceUI : MonoBehaviour
 
     public void ShowOptions(int gateIndex, string leftChoice, string rightChoice)
     {
+        VisibleGate = gateIndex;
         if (leftText != null)
         {
-            leftText.text = leftChoice;
+            leftText.text = ChoiceCaption(leftChoice);
         }
         if (rightText != null)
         {
-            rightText.text = rightChoice;
+            rightText.text = ChoiceCaption(rightChoice);
         }
         if (promptText != null)
         {
-            promptText.text = "选择你的行动";
+            promptText.text = "请选择你的回应 · Choose your action";
         }
         if (progressText != null)
         {
-            progressText.text = "DECISION " + gateIndex.ToString("00") + " / 05";
+            progressText.text = "选择 · DECISION " + gateIndex.ToString("00") + " / 05";
         }
         if (promptRoot != null)
         {
@@ -92,8 +95,22 @@ public class Phase1ChoiceUI : MonoBehaviour
         }
     }
 
+    private static string ChoiceCaption(string choice)
+    {
+        switch (choice)
+        {
+            case "Stay Silent": return "保持沉默 · Stay Silent";
+            case "Join the Mockery": return "加入嘲讽 · Join the Mockery";
+            case "Speak Up": return "发声 · Speak Up";
+            case "Repost": return "转发 · Repost";
+            case "Report": return "举报 · Report";
+            default: return choice;
+        }
+    }
+
     public void HideOptions()
     {
+        VisibleGate = 0;
         if (promptRoot != null)
         {
             promptRoot.SetActive(false);
@@ -104,7 +121,7 @@ public class Phase1ChoiceUI : MonoBehaviour
     {
         if (recordedText != null)
         {
-            recordedText.text = "CHOICE RECORDED";
+            recordedText.text = "已记录选择 · Choice recorded";
             recordedText.gameObject.SetActive(true);
             StopAllCoroutines();
             StartCoroutine(HideRecordedAfterDelay());
@@ -125,6 +142,7 @@ public class Phase1ChoiceUI : MonoBehaviour
     /// </summary>
     public void ResetForRestart()
     {
+        VisibleGate = 0;
         StopAllCoroutines();
 
         if (promptRoot != null)
@@ -147,6 +165,7 @@ public class Phase1ChoiceUI : MonoBehaviour
 
     public void ShowComplete()
     {
+        VisibleGate = 0;
         if (promptRoot != null)
         {
             promptRoot.SetActive(false);
@@ -158,7 +177,7 @@ public class Phase1ChoiceUI : MonoBehaviour
         if (completeText != null)
         {
             completeText.gameObject.SetActive(true);
-            completeText.text = "Phase 1 完成";
+            completeText.text = "第一关完成 · Stage 1 complete";
         }
     }
 }

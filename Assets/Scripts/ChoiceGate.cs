@@ -12,11 +12,11 @@ public class ChoiceGate : MonoBehaviour
     public int gateIndex = 1;
 
     [Header("Left Door")]
-    public string leftChoice = "默不作声";
+    public string leftChoice = "Stay Silent";
     public float leftPressureDelta = 0f;
 
     [Header("Right Door")]
-    public string rightChoice = "加入转发";
+    public string rightChoice = "Repost";
     public float rightPressureDelta = 1f;
 
     [Header("References (auto-assigned if left empty)")]

@@ -122,7 +122,7 @@ public class CheckpointTrigger : MonoBehaviour
             return;
         }
 
-        feedbackText.text = "CHECKPOINT REACHED!\nYour progress has been saved.";
+        feedbackText.text = "已到达检查点，跌落后将从这里重新出发。\nCheckpoint reached. After a fall, you’ll restart here.";
         feedbackText.gameObject.SetActive(true);
         StopAllCoroutines();
         StartCoroutine(HideFeedbackAfterDelay());

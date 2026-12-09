@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1550937611034555026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8512201233962801473}
+  - component: {fileID: 1373892886750656991}
+  m_Layer: 0
+  m_Name: StageBriefingPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8512201233962801473
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1550937611034555026}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1373892886750656991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1550937611034555026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b3d27cce84ffcb48a4bf06d427dc825, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageBriefing
+  showBriefings: 1
+  paperOpenClip: {fileID: 8300000, guid: 685c572b01ad48f6bb3e62b940c6f4eb, type: 3}
+  paperOpenVolume: 0.3
+  englishTitles:
+  - "STAGE 1 · THE BYSTANDER'S CHOICES"
+  - "STAGE 2 · PARKOUR"
+  - "STAGE 3 · DIGITAL SANDBOX"
+  englishInstructions:
+  - "You move forward automatically along the track.\nAt each choice gate, press A or D to choose.\nYou will continue moving after making your choice."
+  - "Use WASD to move and Space to jump.\nFollow the platforms and avoid obstacles.\nReach a checkpoint to restart from there after a fall."
+  - "Use the mouse to drag items from the left tray onto the board.\nDouble-click an item to choose or replace its label.\nUndo reverses your last action; Done finishes and locks the collage."
+  titles:
+  - "\u9636\u6BB5\u4E00 \xB7 \u65C1\u89C2\u8005\u7684\u9009\u62E9"
+  - "\u9636\u6BB5\u4E8C \xB7 \u8DD1\u9177"
+  - "\u9636\u6BB5\u4E09 \xB7 \u6570\u5B57\u6C99\u76D8"
+  instructions:
+  - "\u6CBF\u8DD1\u9053\u81EA\u52A8\u524D\u8FDB\u3002\n\u9047\u5230\u9009\u62E9\u95E8\uFF0C\u6309 A \u6216 D \u9009\u62E9\u3002\n\u9009\u62E9\u5B8C\u6210\u540E\u5C06\u7EE7\u7EED\u524D\u8FDB\u3002"
+  - "\u4F7F\u7528 WASD \u79FB\u52A8\uFF0C\u7A7A\u683C\u8DF3\u8DC3\u3002\n\u6CBF\u5E73\u53F0\u524D\u8FDB\uFF0C\u907F\u5F00\u969C\u788D\u3002\n\u5230\u8FBE\u68C0\u67E5\u70B9\u540E\u53EF\u4ECE\u90A3\u91CC\u91CD\u65B0\u51FA\u53D1\u3002"
+  - "\u7528\u9F20\u6807\u628A\u5DE6\u4FA7\u7269\u4EF6\u62D6\u5230\u753B\u677F\u3002\n\u53CC\u51FB\u7269\u4EF6\uFF0C\u9009\u62E9\u6216\u66F4\u6362\u6807\u7B7E\u3002\nUndo \u64A4\u9500\uFF1BDone \u5B8C\u6210\u5E76\u9501\u5B9A\u62FC\u8D34\u3002"

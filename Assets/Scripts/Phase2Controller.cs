@@ -15,9 +15,31 @@ public class Phase2Controller : MonoBehaviour
     [Tooltip("Phase 2 start / respawn position (auto-found if left empty).")]
     [SerializeField] private Transform phase2Start;
 
+    [Header("Stage 2 Lanterns")]
+    [SerializeField] private AudioClip lanternClick;
+    [SerializeField, Range(0f, 1f)] private float lanternSfxVolume = 0.58f;
+    [SerializeField] private bool lanternSfxMuted;
+    [SerializeField] private UnityEngine.Audio.AudioMixerGroup lanternSfxOutput;
+    [Tooltip("How far the sensing area extends outside the platform sides.")]
+    [SerializeField, Min(0f)] private float lanternSidePadding = 0.25f;
+    [Tooltip("Sensing distance along each platform from its entrance.")]
+    [SerializeField, Min(0.3f)] private float lanternTriggerDepth = 2.7f;
+    [Tooltip("Distance past the starting spawn before the first lamp can sense the player.")]
+    [SerializeField, Min(0.1f)] private float startingLanternDelayDistance = 0.75f;
+
+    internal AudioClip LanternClick => lanternClick;
+    internal float LanternSfxVolume => lanternSfxVolume;
+    internal bool LanternSfxMuted => lanternSfxMuted;
+    internal UnityEngine.Audio.AudioMixerGroup LanternSfxOutput => lanternSfxOutput;
+    internal float LanternSidePadding => lanternSidePadding;
+    internal float LanternTriggerDepth => lanternTriggerDepth;
+    internal float StartingLanternDelayDistance => startingLanternDelayDistance;
+    internal Transform Phase2Start => phase2Start;
+
     private bool phase2Entered = false;
     private bool returnInProgress = false;
     private bool subscribed = false;
+    private GameObject paperScenery;
 
     private void Start()
     {
@@ -89,9 +111,9 @@ public class Phase2Controller : MonoBehaviour
         }
         else
         {
-            // Second-round failure is handled in M7.4.
             Debug.Log("[Phase2Controller] Round " + failedRound +
-                " failed; Peaceful Room transition reserved for M7.4.");
+                " failed; entering Stage 3.");
+            StageExit.GoToSandbox();
         }
     }
 
@@ -124,16 +146,23 @@ public class Phase2Controller : MonoBehaviour
             }
         }
 
-        // Give manual control back to the player.
+        // Keep manual movement disabled until the optional Stage 2 briefing completes.
         GameObject player = FindRoot("Player");
         PlayerController playerController = player != null ? player.GetComponent<PlayerController>() : null;
         if (playerController != null)
         {
-            playerController.enabled = true;
+            playerController.enabled = false;
         }
 
         SetPhase1ObjectsActive(false);
         SetPhase2ObjectsActive(true);
+        if (paperScenery == null)
+        {
+            paperScenery = new GameObject("Phase 2 Paper Scenery");
+            paperScenery.transform.SetParent(transform, false);
+            paperScenery.AddComponent<Phase2PaperScenery>();
+        }
+        paperScenery.SetActive(true);
 
         // Re-arm both Phase 2 checkpoints so a new round starts with them
         // triggerable again (their one-shot state was consumed last round).
@@ -157,6 +186,10 @@ public class Phase2Controller : MonoBehaviour
         {
             difficulty.ApplyDifficulty();
         }
+        StageBriefing.Show(2, () => {
+            if (playerController != null && phase2Entered && !returnInProgress)
+                playerController.enabled = true;
+        });
     }
 
     private static void ResetPhase2Checkpoints()
@@ -226,6 +259,8 @@ public class Phase2Controller : MonoBehaviour
 
         // Switch object sets: Phase 2 off, Phase 1 on.
         SetPhase2ObjectsActive(false);
+        if (paperScenery != null)
+            paperScenery.SetActive(false);
         SetPhase1ObjectsActive(true);
 
         // Clear the previous round's choices and pressure.
@@ -305,8 +340,7 @@ public class Phase2Controller : MonoBehaviour
             "Platform_4", "Platform_5", "Platform_End", "Platform_9",
             "Platform_10", "Platform_11", "Platform_12", "Platform_7",
             "Checkpoint_1", "Checkpoint_2", "Phase2HUD",
-            "Hurdle_1", "Hurdle_2", "Hurdle_3", "TallBlock", "RotatingBar",
-            "Stage2FollowSpotlight"
+            "Hurdle_1", "Hurdle_2", "Hurdle_3", "TallBlock", "RotatingBar"
         };
         foreach (string objectName in phase2Objects)
         {

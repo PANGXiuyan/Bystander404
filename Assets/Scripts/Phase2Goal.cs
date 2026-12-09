@@ -40,10 +40,6 @@ public class Phase2Goal : MonoBehaviour
         }
 
         Debug.Log("Phase 2 Completed");
-        if (completedText != null)
-        {
-            completedText.gameObject.SetActive(true);
-            completedText.text = "Phase 2 Completed";
-        }
+        StageExit.GoToSandbox();
     }
 }

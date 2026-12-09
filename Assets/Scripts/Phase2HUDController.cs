@@ -54,13 +54,13 @@ public class Phase2HUDController : MonoBehaviour
 
         if (introText != null)
         {
-            introText.text = "VICTIM PERSPECTIVE";
+            introText.text = "受害者视角 · Victim perspective";
             introText.gameObject.SetActive(true);
             StartCoroutine(HideAfter(introText, IntroDuration));
         }
         if (controlsHint != null)
         {
-            controlsHint.text = "WASD MOVE · SPACE JUMP";
+            controlsHint.text = "WASD 移动 / Move     空格跳跃 / Space to jump";
             controlsHint.gameObject.SetActive(true);
             StartCoroutine(HideAfter(controlsHint, ControlsDuration));
         }
