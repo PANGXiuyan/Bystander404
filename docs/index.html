@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bystander 404</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0e0e12;
+      overflow: hidden;
+    }
+    #game {
+      position: fixed;
+      inset: 0;
+    }
+    #game canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #0e0e12;
+      color: #ddd;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      z-index: 10;
+    }
+    #bar {
+      width: min(320px, 72vw);
+      height: 8px;
+      background: #2a2a32;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    #fill {
+      width: 0%;
+      height: 100%;
+      background: #62c48d;
+      transition: width 0.15s ease;
+    }
+    #label {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+    #error {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #0e0e12;
+      color: #ff7d7d;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+      z-index: 20;
+    }
+    #error p {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    #error small {
+      color: #bbb;
+      font-size: 12px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div id="game"><canvas id="canvas"></canvas></div>
+
+  <div id="loading">
+    <div id="bar"><div id="fill"></div></div>
+    <div id="label">Loading…</div>
+  </div>
+
+  <div id="error">
+    <div>
+      <p>The game failed to load.</p>
+      <small id="detail"></small>
+    </div>
+  </div>
+
+  <script>
+    // ===== Unity WebGL build configuration =====
+    // These are relative paths that work under https://pangxiuyan.github.io/Bystander404/.
+    // Set Unity's Player Settings "Product Name" to "Bystander404" (no spaces) so the
+    // generated files match BUILD_NAME below. If the build files use a different name,
+    // update BUILD_NAME to match them exactly.
+    var BUILD_NAME = "Bystander404";
+    var LOADER_URL = "Build/" + BUILD_NAME + ".loader.js";
+    var CONFIG = {
+      dataUrl: "Build/" + BUILD_NAME + ".data",
+      frameworkUrl: "Build/" + BUILD_NAME + ".framework.js",
+      codeUrl: "Build/" + BUILD_NAME + ".wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "Bystander 404",
+      productVersion: "1.0"
+    };
+
+    var canvas = document.getElementById("canvas");
+    var loading = document.getElementById("loading");
+    var fill = document.getElementById("fill");
+    var label = document.getElementById("label");
+    var error = document.getElementById("error");
+    var detail = document.getElementById("detail");
+
+    function showError(message) {
+      loading.style.display = "none";
+      detail.textContent = message || "";
+      error.style.display = "flex";
+    }
+
+    var script = document.createElement("script");
+    script.src = LOADER_URL;
+    script.onload = function () {
+      if (typeof createUnityInstance !== "function") {
+        showError("The Unity loader script did not expose createUnityInstance.");
+        return;
+      }
+      createUnityInstance(canvas, CONFIG, function (progress) {
+        var pct = Math.max(0, Math.min(100, Math.round(progress * 100)));
+        fill.style.width = pct + "%";
+        label.textContent = "Loading… " + pct + "%";
+      }).then(function () {
+        loading.style.display = "none";
+      }).catch(function (reason) {
+        var message = reason && reason.message ? reason.message : String(reason);
+        showError("Failed to start the game: " + message);
+      });
+    };
+    script.onerror = function () {
+      showError('Could not load "' + LOADER_URL + '". ' +
+        "Make sure the Unity WebGL build files are present in the Build/ folder.");
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
