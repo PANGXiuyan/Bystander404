@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Echoes of Keyboards — A Serious Game on Cyberbullying and Bystander Intervention</title>
+  <meta name="description" content="Echoes of Keyboards is a three-stage serious game about how everyday bystander choices can turn into harm — and how reflection can turn them into something better.">
+  <meta name="theme-color" content="#191233">
+  <meta property="og:title" content="Echoes of Keyboards">
+  <meta property="og:description" content="A serious game on cyberbullying and bystander intervention.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#overview" aria-label="Echoes of Keyboards — overview">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="none" stroke="#b7a6e0" stroke-opacity="0.35"/>
+          <path d="M16 34c6-12 10-12 16 0s10 12 16 0" fill="none" stroke="#d6a8c7" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="46" cy="18" r="3" fill="#e9b96e"/>
+        </svg>
+        <span class="brand-name">Echoes of Keyboards<small>Bystander 404</small></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#study">The Study</a>
+        <a href="#team">The Team</a>
+        <a class="nav-play" href="https://bystander404.netlify.app" target="_blank" rel="noopener noreferrer">Play the Game</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================ OVERVIEW ============================ -->
+    <section id="overview" style="padding:0">
+      <div class="hero">
+        <div class="hero-sky" aria-hidden="true"></div>
+        <div class="hero-ground" aria-hidden="true">
+          <img src="assets/scenery/opening-strip.png" alt="">
+        </div>
+        <div class="hero-scene" aria-hidden="true">
+          <div class="arch-glow"></div>
+          <img class="arch" src="assets/scenery/paper-arch.png" alt="">
+        </div>
+
+        <div class="hero-content">
+          <h1>Echoes of Keyboards</h1>
+          <p class="tagline">A serious game on cyberbullying and bystander intervention.</p>
+          <p class="lede">Five choices. A parkour course that remembers them. A paper collage to make sense of them.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://bystander404.netlify.app" target="_blank" rel="noopener noreferrer">Play the Game &rarr;</a>
+            <a class="btn btn-ghost" href="#gameplay">See how it works</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="overview-intro">
+        <div class="container intro-grid">
+          <p class="intro-problem">A cyberbullying episode is never one person&rsquo;s act — every repost, joke, and silence adds to the story for the person on the receiving end.</p>
+          <div class="objectives">
+            <div class="objective"><span><b>Notice how harm accumulates.</b> Small online actions add up faster than they seem.</span></div>
+            <div class="objective"><span><b>Consider the person targeted.</b> Step into the perspective behind the screen.</span></div>
+            <div class="objective"><span><b>Feel able to act.</b> Reflect on what a bystander can actually do.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ GAMEPLAY ============================ -->
+    <section id="gameplay" class="band-paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Gameplay</p>
+          <h2>One bystander, three connected stages</h2>
+          <p class="lede">Your choices carry forward. Each stage turns the last one into something you can feel.</p>
+        </div>
+
+        <div class="flow reveal" aria-label="How the three stages connect">
+          <div class="flow-stage">
+            <span class="flow-num">1</span>
+            <b>Make choices</b>
+            <span class="flow-sub">Five A/D gates set a hidden pressure value.</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <div class="flow-stage">
+            <span class="flow-num">2</span>
+            <b>Experience consequences</b>
+            <span class="flow-sub">The pressure value shapes the parkour difficulty.</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <div class="flow-stage">
+            <span class="flow-num">3</span>
+            <b>Reflect</b>
+            <span class="flow-sub">Build a paper collage in the Digital Sandbox.</span>
+          </div>
+        </div>
+
+        <div class="flow-notes">
+          <div class="flow-note"><span class="flow-loop" aria-hidden="true">&#x21ba;</span><span><b>Round 1:</b> three falls &rarr; return to Stage 1 and choose again.</span></div>
+          <div class="flow-note"><span class="flow-loop fwd" aria-hidden="true">&rarr;</span><span><b>Round 2:</b> three more falls &rarr; proceed to Stage 3.</span></div>
+        </div>
+
+        <div class="panels">
+          <article class="panel reveal">
+            <div class="panel-media">
+              <img src="assets/screenshots/gate.png" alt="A Stage 1 decision gate with two options." loading="lazy">
+            </div>
+            <div class="panel-body">
+              <p class="stage-label">Stage 01 · Decide</p>
+              <h3>Five A/D decision gates</h3>
+              <p>Move through five choices. Each one quietly raises or lowers a hidden pressure value — never shown as a score.</p>
+              <div class="key-hints">
+                <span class="hint-label">Choose with</span>
+                <span class="key">A</span>
+                <span class="key">D</span>
+              </div>
+              <div class="mini-icons">
+                <img src="assets/gates/silent.png" alt="Stay silent">
+                <img src="assets/gates/share.png" alt="Repost">
+                <img src="assets/gates/comment.png" alt="Join the mockery">
+                <img src="assets/gates/defend.png" alt="Speak up">
+                <img src="assets/gates/report.png" alt="Report">
+              </div>
+            </div>
+          </article>
+
+          <article class="panel flip reveal">
+            <div class="panel-body">
+              <p class="stage-label">Stage 02 · Experience</p>
+              <h3>Parkour consequences</h3>
+              <p>Your pressure now shapes the course — higher pressure means faster obstacles and larger hurdles. Two rounds give you a second chance to reconsider.</p>
+              <div class="key-hints">
+                <span class="hint-label">Move with</span>
+                <span class="key">W</span>
+                <span class="key">A</span>
+                <span class="key">S</span>
+                <span class="key">D</span>
+                <span class="key">Space</span>
+              </div>
+            </div>
+            <div class="panel-media">
+              <img src="assets/screenshots/parkour.png" alt="The Stage 2 parkour course with paper scenery." loading="lazy">
+            </div>
+          </article>
+
+          <article class="panel reveal">
+            <div class="panel-media">
+              <img src="assets/screenshots/collage.png" alt="The Stage 3 Digital Sandbox with placed paper objects." loading="lazy">
+            </div>
+            <div class="panel-body">
+              <p class="stage-label">Stage 03 · Reflect</p>
+              <h3>Digital Sandbox</h3>
+              <p>Arrange illustrated objects and fixed labels into a paper collage. Undo freely, then lock in what you want to say.</p>
+              <div class="mini-icons">
+                <img src="assets/sandbox/cracked-phone.png" alt="Cracked phone">
+                <img src="assets/sandbox/chat-bubble.png" alt="Chat bubble">
+                <img src="assets/sandbox/umbrella.png" alt="Umbrella">
+                <img src="assets/sandbox/paper-crane.png" alt="Paper crane">
+                <img src="assets/sandbox/band-aid.png" alt="Band-aid">
+                <img src="assets/sandbox/empty-chair.png" alt="Empty chair">
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ THE STUDY ============================ -->
+    <section id="study" class="band-purple">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">The Study</p>
+          <h2>What we measured</h2>
+          <p class="lede">Fifteen volunteers completed a pre-test, played the game, then completed a matched post-test.</p>
+        </div>
+
+        <div class="study-stats">
+          <div class="stat reveal"><b>N = 15</b><span>matched pre/post pairs</span></div>
+          <div class="stat reveal"><b>Pre &rarr; Post</b><span>single-group design</span></div>
+          <div class="stat reveal"><b>Wilcoxon</b><span>signed-rank analysis</span></div>
+        </div>
+
+        <div class="findings">
+          <article class="finding reveal">
+            <p class="label">Intervention efficacy · EFF</p>
+            <h3>Feeling able to act</h3>
+            <div class="cmp-labels"><span>Pre <b>4.13</b></span><span>Post <b>5.36</b></span></div>
+            <div class="cmp-track">
+              <span class="cmp-bar pre" style="width:52%"></span>
+              <span class="cmp-bar post" style="width:73%"></span>
+            </div>
+            <div class="delta">
+              <b>4.13</b><span class="arrow">&rarr;</span><b>5.36</b>
+              <span class="stat-note">p = .004 · r = .75</span>
+            </div>
+            <span class="badge sig">significant</span>
+          </article>
+
+          <article class="finding reveal">
+            <p class="label">Comment-behaviour reflection · DIS</p>
+            <h3>Rethinking everyday comments</h3>
+            <div class="cmp-labels"><span>Pre <b>4.43</b></span><span>Post <b>5.65</b></span></div>
+            <div class="cmp-track">
+              <span class="cmp-bar pre" style="width:57%"></span>
+              <span class="cmp-bar post" style="width:78%"></span>
+            </div>
+            <div class="delta">
+              <b>4.43</b><span class="arrow">&rarr;</span><b>5.65</b>
+              <span class="stat-note">Holm p = .027 · r = .70</span>
+            </div>
+            <span class="badge sig">significant</span>
+          </article>
+        </div>
+
+        <p class="study-note reveal"><b>Not significant:</b> empathy and affect changes did not reach statistical significance in this sample.</p>
+
+        <p class="limitation reveal"><b>Limitations:</b> small single-group pre/post sample · no control group · no demonstrated real-world behaviour change.</p>
+      </div>
+    </section>
+
+    <!-- ============================ THE TEAM ============================ -->
+    <section id="team" class="band-paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">The Team</p>
+          <h2>Bystander 404</h2>
+          <p class="lede">CSS5190 — Game Your Psychology: AI, Creativity &amp; Mental Health · The Chinese University of Hong Kong, Shenzhen</p>
+          <p class="instructor"><b>Instructor:</b> Sahba Zojaji</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="member reveal">
+            <h3>PANG Xiuyan</h3>
+          </div>
+          <div class="member reveal">
+            <h3>SI QI</h3>
+          </div>
+          <div class="member reveal">
+            <h3>WANG Jinyi</h3>
+          </div>
+          <div class="member reveal">
+            <h3>WANG Xu</h3>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================ PLAY CTA ============================ -->
+    <section id="play" class="band-purple" style="padding-top:72px">
+      <div class="container">
+        <div class="play-cta reveal">
+          <h2>Ready to step into the story?</h2>
+          <p>The playable game is hosted separately. It opens in a new tab, so you can come straight back here.</p>
+          <a class="btn btn-primary" href="https://bystander404.netlify.app" target="_blank" rel="noopener noreferrer">Play the Game &rarr;</a>
+          <p class="hint">Opens https://bystander404.netlify.app</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Echoes of Keyboards</strong> · Bystander 404<br>
+        <span style="color:var(--faint-night)">A serious game on cyberbullying and bystander intervention.</span>
+      </div>
+      <div style="color:var(--faint-night)">
+        CSS5190 course project · &copy; <span id="year">2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
