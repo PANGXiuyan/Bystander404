@@ -238,28 +238,6 @@ section { scroll-margin-top: calc(var(--nav-h) + 12px); padding: 96px 0; }
   object-position: center 60%;
 }
 
-.hero-scene { position: absolute; inset: 0; pointer-events: none; }
-
-.arch-glow {
-  position: absolute;
-  left: 50%;
-  bottom: 34%;
-  width: min(34vw, 420px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(233, 185, 110, 0.55), rgba(214, 168, 199, 0.2) 48%, transparent 70%);
-  filter: blur(2px);
-}
-
-.arch {
-  position: absolute;
-  left: 50%;
-  bottom: 33%;
-  transform: translateX(-50%);
-  width: min(26vw, 310px);
-  filter: drop-shadow(0 10px 28px rgba(25, 18, 51, 0.5));
-}
-
 .hero-content {
   position: relative;
   z-index: 2;
@@ -317,7 +295,8 @@ section { scroll-margin-top: calc(var(--nav-h) + 12px); padding: 96px 0; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .hero-content .btn-row {
-  justify-content: space-between;
+  justify-content: center;
+  gap: 16px;
   max-width: 800px;
   margin: 0 auto;
 }
@@ -776,6 +755,20 @@ section { scroll-margin-top: calc(var(--nav-h) + 12px); padding: 96px 0; }
   margin-bottom: 4px;
 }
 
+.member .email {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted-dark);
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  margin-top: 2px;
+}
+
+.member .email:hover {
+  color: var(--pink-deep);
+}
+
 .member .role {
   font-size: 13.5px;
   color: var(--muted-dark);
@@ -790,7 +783,7 @@ section { scroll-margin-top: calc(var(--nav-h) + 12px); padding: 96px 0; }
 }
 
 .instructor {
-  margin: -2px 0 0;
+  margin: 0 0 1em;
   font-size: 1rem;
   color: var(--muted-dark);
 }
@@ -798,6 +791,12 @@ section { scroll-margin-top: calc(var(--nav-h) + 12px); padding: 96px 0; }
 .instructor b {
   color: var(--ink-dark);
   font-weight: 650;
+}
+
+.university {
+  margin: 0 0 1em;
+  font-size: 1rem;
+  color: var(--muted-dark);
 }
 
 /* ---------- play CTA ---------- */
@@ -881,8 +880,6 @@ footer {
 
   .hero { min-height: 0; padding: calc(var(--nav-h) + 40px) 0 64px; }
   .hero-content { padding-top: calc(var(--nav-h) + 36px); margin: 0 auto; }
-  .arch { width: 40vw; }
-
   .panel,
   .panel.flip { grid-template-columns: 1fr; }
   .panel-media { min-height: 240px; position: relative; }
